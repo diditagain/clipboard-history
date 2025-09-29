@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "name": "Clipboard History",
+  "version": "1.1",
+  "description": "Show and manage your recent clipboard history with a popup and shortcut.",
+  "permissions": ["storage", "activeTab", "tabs"],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "open-clipboard-history": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U",
+        "mac": "Command+Shift+U"
+      },
+      "description": "Open Clipboard History tab"
+    }
+  }
+}
